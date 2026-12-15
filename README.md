@@ -64,6 +64,14 @@ flutter run
 Needs Flutter 3.24 or newer. The Android, iOS and web folders are included, so
 `flutter run -d chrome` works as well.
 
+The Android build uses Gradle 9.5 and the Android Gradle plugin 9.3.1, which
+need JDK 17 or newer (JDK 25 works). If your Flutter is older than those
+versions, point Flutter at Android Studio's bundled JDK instead:
+
+```
+flutter config --jdk-dir "C:\Program Files\Android\Android Studio\jbr"
+```
+
 To build a release APK:
 
 ```
