@@ -67,20 +67,38 @@ class SettingsScreen extends StatelessWidget {
   }
 
   void _showAbout(BuildContext context) {
-    showAboutDialog(
+    showDialog<void>(
       context: context,
-      applicationName: 'Verdant',
-      applicationVersion: '1.0.0',
-      applicationIcon: const Icon(Icons.eco, size: 36),
-      applicationLegalese: 'Built by Wael Zahran as a Flutter technical task.',
-      children: [
-        const SizedBox(height: 12),
-        const Text(
-          'Verdant is a small plant-care companion: a demo garden, a watering '
-          'countdown for each plant and care notes. Everything is stored on '
-          'the device.',
+      builder: (dialogContext) => AlertDialog(
+        title: Row(
+          children: const [
+            Icon(Icons.eco, size: 36),
+            SizedBox(width: 12),
+            Text('Verdant'),
+          ],
         ),
-      ],
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text('1.0.0'),
+            SizedBox(height: 12),
+            Text('Built by Wael Zahran as a Flutter technical task.'),
+            SizedBox(height: 12),
+            Text(
+              'Verdant is a small plant-care companion: a demo garden, a '
+                  'watering countdown for each plant and care notes. Everything is '
+                  'stored on the device.',
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
     );
   }
 
